@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>浜田高校 秋のオープンスクール</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts for Japanese text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+        }
+        .subject-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .subject-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        .vertical-text {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            transform: rotate(180deg);
+        }
+        /* For horizontal scrolling on mobile */
+        @media (max-width: 767px) {
+            .subject-list {
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+        }
+        .modal {
+            display: none; /* Hidden by default */
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.7);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background-color: #fefefe;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            max-width: 90%;
+            max-height: 90%;
+            overflow-y: auto;
+        }
+        .close-button {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+        .close-button:hover,
+        .close-button:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 relative">
+
+    <!-- Vertical Text on the right side -->
+    <div class="absolute right-0 top-1/2 transform -translate-y-1/2 text-3xl md:text-4xl font-bold text-gray-300 opacity-75 vertical-text z-0 pr-4">
+        Hamada High School
+    </div>
+
+    <!-- Header Section -->
+    <header class="bg-white py-8 shadow-md relative z-10">
+        <div class="container mx-auto px-4 flex justify-center items-center">
+            <!-- School Logo -->
+            <img src="https://placehold.co/100x100/1e293b/fff?text=校章" alt="浜田高校の校章" class="w-16 h-16 md:w-20 md:h-20 mr-4">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-black text-center tracking-wide">
+                浜田高校<br>秋のオープンスクール
+            </h1>
+        </div>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8 relative z-10">
+
+        <!-- Introduction Section -->
+        <section class="mt-8">
+            <p class="text-lg md:text-xl text-center leading-relaxed max-w-2xl mx-auto">
+                浜田高校では、秋のオープンスクールを開催します！高校の授業を体験して、浜田高校の魅力を感じてみませんか？
+                みなさんのご参加をお待ちしています！
+            </p>
+            <!-- Slideshow Section -->
+            <!-- 写真が自動で切り替わるスライドショー -->
+            <div class="flex flex-col items-center mt-6">
+                <!-- 画像表示エリア -->
+                <img id="slideshowImage" src="https://placehold.co/800x400/1e293b/fff?text=High+School+Students" alt="スライドショー画像" class="rounded-xl shadow-lg w-full max-w-2xl transition-opacity duration-1000">
+                <!-- スライドのインジケータ（ドット） -->
+                <div id="slideshowDots" class="flex justify-center mt-4 space-x-2">
+                    <span class="dot w-3 h-3 bg-indigo-700 rounded-full"></span>
+                    <span class="dot w-3 h-3 bg-gray-300 rounded-full"></span>
+                    <span class="dot w-3 h-3 bg-gray-300 rounded-full"></span>
+                </div>
+            </div>
+            <!-- Subject List Heading -->
+            <h2 class="text-2xl md:text-3xl font-bold text-center text-indigo-900 border-b-2 border-indigo-700 pb-2 mb-8">
+                体験できる教科一覧！
+            </h2>
+        </section>
+
+        <!-- Subject List Section -->
+        <section class="mt-12 flex gap-6 pb-6 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-6 subject-list">
+            <!-- English Card -->
+            <div class="subject-card flex-shrink-0 w-64 md:w-auto bg-white p-6 rounded-xl shadow-lg border-t-4 border-indigo-800 cursor-pointer" onclick="showModal('英語', 'ネイティブの先生と一緒に楽しく英会話に挑戦！', 'https://placehold.co/800x400/1e293b/fff?text=English+Class')">
+                <div class="text-4xl text-indigo-800 mb-4 text-center">
+                    <i class="fas fa-language"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-indigo-950 text-center mb-2">英語</h3>
+            </div>
+            <!-- Biology Card -->
+            <div class="subject-card flex-shrink-0 w-64 md:w-auto bg-white p-6 rounded-xl shadow-lg border-t-4 border-indigo-800 cursor-pointer" onclick="showModal('生物', '身近な生き物を観察して、生命の神秘を体験！', 'https://placehold.co/800x400/1e293b/fff?text=Biology+Lab')">
+                <div class="text-4xl text-indigo-800 mb-4 text-center">
+                    <i class="fas fa-dna"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-indigo-950 text-center mb-2">生物</h3>
+            </div>
+            <!-- Physics Card -->
+            <div class="subject-card flex-shrink-0 w-64 md:w-auto bg-white p-6 rounded-xl shadow-lg border-t-4 border-indigo-800 cursor-pointer" onclick="showModal('物理', '身近な現象を通して、物理の法則を学ぼう！', 'https://placehold.co/800x400/1e293b/fff?text=Physics+Class')">
+                <div class="text-4xl text-indigo-800 mb-4 text-center">
+                    <i class="fas fa-atom"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-indigo-950 text-center mb-2">物理</h3>
+            </div>
+            <!-- Geography Card -->
+            <div class="subject-card flex-shrink-0 w-64 md:w-auto bg-white p-6 rounded-xl shadow-lg border-t-4 border-indigo-800 cursor-pointer" onclick="showModal('地理', '地図やデータを使って、世界の多様性を発見！', 'https://placehold.co/800x400/1e293b/fff?text=Geography+Map')">
+                <div class="text-4xl text-indigo-800 mb-4 text-center">
+                    <i class="fas fa-map-marked-alt"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-indigo-950 text-center mb-2">地理</h3>
+            </div>
+            <!-- Information Technology Card -->
+            <div class="subject-card flex-shrink-0 w-64 md:w-auto bg-white p-6 rounded-xl shadow-lg border-t-4 border-indigo-800 cursor-pointer" onclick="showModal('情報', 'プログラミングでゲームを作ってみよう！', 'https://placehold.co/800x400/1e293b/fff?text=IT+Class')">
+                <div class="text-4xl text-indigo-800 mb-4 text-center">
+                    <i class="fas fa-laptop-code"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-indigo-950 text-center mb-2">情報</h3>
+            </div>
+            <!-- Math Card -->
+            <div class="subject-card flex-shrink-0 w-64 md:w-auto bg-white p-6 rounded-xl shadow-lg border-t-4 border-indigo-800 cursor-pointer" onclick="showModal('数学', '論理的思考を養う、パズルやクイズに挑戦！', 'https://placehold.co/800x400/1e293b/fff?text=Math+Class')">
+                <div class="text-4xl text-indigo-800 mb-4 text-center">
+                    <i class="fas fa-calculator"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-indigo-950 text-center mb-2">数学</h3>
+            </div>
+            <!-- Japanese Card -->
+            <div class="subject-card flex-shrink-0 w-64 md:w-auto bg-white p-6 rounded-xl shadow-lg border-t-4 border-indigo-800 cursor-pointer" onclick="showModal('国語', '物語の世界を深く読み解き、表現力を磨こう！', 'https://placehold.co/800x400/1e293b/fff?text=Japanese+Class')">
+                <div class="text-4xl text-indigo-800 mb-4 text-center">
+                    <i class="fas fa-book-open"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-indigo-950 text-center mb-2">国語</h3>
+            </div>
+            <!-- Chemistry Card -->
+            <div class="subject-card flex-shrink-0 w-64 md:w-auto bg-white p-6 rounded-xl shadow-lg border-t-4 border-indigo-800 cursor-pointer" onclick="showModal('科学', '不思議な化学実験や観察で、科学の謎を解き明かそう！', 'https://placehold.co/800x400/1e293b/fff?text=Science+Lab')">
+                <div class="text-4xl text-indigo-800 mb-4 text-center">
+                    <i class="fas fa-vial-circle-check"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-indigo-950 text-center mb-2">科学</h3>
+            </div>
+            <!-- Art Card -->
+            <div class="subject-card flex-shrink-0 w-64 md:w-auto bg-white p-6 rounded-xl shadow-lg border-t-4 border-indigo-800 cursor-pointer" onclick="showModal('美術', 'デッサンや油絵に触れて、自分の才能を開花させよう！', 'https://placehold.co/800x400/1e293b/fff?text=Art+Class')">
+                <div class="text-4xl text-indigo-800 mb-4 text-center">
+                    <i class="fas fa-palette"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-indigo-950 text-center mb-2">美術</h3>
+            </div>
+        </section>
+
+        <!-- Club Activities Section -->
+        <section class="mt-12">
+            <h2 class="text-2xl md:text-3xl font-bold text-center text-indigo-900 border-b-2 border-indigo-700 pb-2 mb-8">
+                体験できる部活動一覧！
+            </h2>
+            <div class="flex gap-6 pb-6 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-6 subject-list">
+                <!-- Baseball Club Card -->
+                <div class="subject-card flex-shrink-0 w-64 md:w-auto bg-white p-6 rounded-xl shadow-lg border-t-4 border-indigo-800 cursor-pointer" onclick="showModal('野球部', '高校野球の熱気を体験！キャッチボールやバッティング練習に挑戦しよう！', 'https://placehold.co/800x400/1e293b/fff?text=Baseball+Team')">
+                    <div class="text-4xl text-indigo-800 mb-4 text-center">
+                        <i class="fas fa-baseball-ball"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-indigo-950 text-center mb-2">野球部</h3>
+                </div>
+                <!-- Soccer Club Card -->
+                <div class="subject-card flex-shrink-0 w-64 md:w-auto bg-white p-6 rounded-xl shadow-lg border-t-4 border-indigo-800 cursor-pointer" onclick="showModal('サッカー部', 'パスやシュート練習で、チームプレーの楽しさを体験！', 'https://placehold.co/800x400/1e293b/fff?text=Soccer+Team')">
+                    <div class="text-4xl text-indigo-800 mb-4 text-center">
+                        <i class="fas fa-futbol"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-indigo-950 text-center mb-2">サッカー部</h3>
+                </div>
+                <!-- Volleyball Club Card -->
+                <div class="subject-card flex-shrink-0 w-64 md:w-auto bg-white p-6 rounded-xl shadow-lg border-t-4 border-indigo-800 cursor-pointer" onclick="showModal('バレーボール部', 'スパイクやレシーブに挑戦！チームで勝利を目指そう！', 'https://placehold.co/800x400/1e293b/fff?text=Volleyball+Team')">
+                    <div class="text-4xl text-indigo-800 mb-4 text-center">
+                        <i class="fas fa-volleyball-ball"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-indigo-950 text-center mb-2">バレーボール部</h3>
+                </div>
+                <!-- Track and Field Club Card -->
+                <div class="subject-card flex-shrink-0 w-64 md:w-auto bg-white p-6 rounded-xl shadow-lg border-t-4 border-indigo-800 cursor-pointer" onclick="showModal('陸上部', '短距離走や長距離走、ジャンプなど、自分の限界に挑戦！', 'https://placehold.co/800x400/1e293b/fff?text=Track+and+Field')">
+                    <div class="text-4xl text-indigo-800 mb-4 text-center">
+                        <i class="fas fa-running"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-indigo-950 text-center mb-2">陸上部</h3>
+                </div>
+                <!-- Art Club Card -->
+                <div class="subject-card flex-shrink-0 w-64 md:w-auto bg-white p-6 rounded-xl shadow-lg border-t-4 border-indigo-800 cursor-pointer" onclick="showModal('美術部', 'デッサンや絵画、工作など、自由に作品を制作しよう！', 'https://placehold.co/800x400/1e293b/fff?text=Art+Club')">
+                    <div class="text-4xl text-indigo-800 mb-4 text-center">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-indigo-950 text-center mb-2">美術部</h3>
+                </div>
+                <!-- Basketball Club Card -->
+                <div class="subject-card flex-shrink-0 w-64 md:w-auto bg-white p-6 rounded-xl shadow-lg border-t-4 border-indigo-800 cursor-pointer" onclick="showModal('バスケットボール部', 'シュート練習やミニゲームで、仲間と汗を流そう！', 'https://placehold.co/800x400/1e293b/fff?text=Basketball+Team')">
+                    <div class="text-4xl text-indigo-800 mb-4 text-center">
+                        <i class="fas fa-basketball-ball"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-indigo-950 text-center mb-2">バスケットボール部</h3>
+                </div>
+                <!-- Brass Band Club Card -->
+                <div class="subject-card flex-shrink-0 w-64 md:w-auto bg-white p-6 rounded-xl shadow-lg border-t-4 border-indigo-800 cursor-pointer" onclick="showModal('吹奏楽部', '楽器に触れて、みんなで一つの音楽を奏でてみよう！', 'https://placehold.co/800x400/1e293b/fff?text=Brass+Band')">
+                    <div class="text-4xl text-indigo-800 mb-4 text-center">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-indigo-950 text-center mb-2">吹奏楽部</h3>
+                </div>
+                <!-- Calligraphy Club Card -->
+                <div class="subject-card flex-shrink-0 w-64 md:w-auto bg-white p-6 rounded-xl shadow-lg border-t-4 border-indigo-800 cursor-pointer" onclick="showModal('書道部', '筆の運びを学び、文字の美しさを追求しよう！', 'https://placehold.co/800x400/1e293b/fff?text=Calligraphy+Club')">
+                    <div class="text-4xl text-indigo-800 mb-4 text-center">
+                        <i class="fas fa-pen-nib"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-indigo-950 text-center mb-2">書道部</h3>
+                </div>
+                <!-- Tennis Club Card -->
+                <div class="subject-card flex-shrink-0 w-64 md:w-auto bg-white p-6 rounded-xl shadow-lg border-t-4 border-indigo-800 cursor-pointer" onclick="showModal('テニス部', 'ラリーやサーブの練習で、テニスの楽しさを体験しよう！', 'https://placehold.co/800x400/1e293b/fff?text=Tennis+Team')">
+                    <div class="text-4xl text-indigo-800 mb-4 text-center">
+                        <i class="fas fa-tennis-ball"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-indigo-950 text-center mb-2">テニス部</h3>
+                </div>
+                <!-- Table Tennis Club Card -->
+                <div class="subject-card flex-shrink-0 w-64 md:w-auto bg-white p-6 rounded-xl shadow-lg border-t-4 border-indigo-800 cursor-pointer" onclick="showModal('卓球部', '卓球台を囲んで、スマッシュやレシーブに挑戦！', 'https://placehold.co/800x400/1e293b/fff?text=Table+Tennis+Club')">
+                    <div class="text-4xl text-indigo-800 mb-4 text-center">
+                        <i class="fas fa-table-tennis-paddle-ball"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-indigo-950 text-center mb-2">卓球部</h3>
+                </div>
+                <!-- Science Club Card -->
+                <div class="subject-card flex-shrink-0 w-64 md:w-auto bg-white p-6 rounded-xl shadow-lg border-t-4 border-indigo-800 cursor-pointer" onclick="showModal('科学部', '不思議な化学実験や観察で、科学の謎を解き明かそう！', 'https://placehold.co/800x400/1e293b/fff?text=Science+Club')">
+                    <div class="text-4xl text-indigo-800 mb-4 text-center">
+                        <i class="fas fa-vial"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-indigo-950 text-center mb-2">科学部</h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- Schedule Section -->
+        <section class="mt-12 bg-white p-6 rounded-xl shadow-lg border-l-4 border-indigo-900">
+            <h2 class="text-2xl md:text-3xl font-bold text-indigo-950 mb-4">開催概要</h2>
+            <ul class="text-lg md:text-xl list-none space-y-2">
+                <li><span class="font-bold">日時：</span> 2025年11月11日（土）10:00〜15:00</li>
+                <li><span class="font-bold">場所：</span> 浜田高校</li>
+                <li><span class="font-bold">持ち物：</span> 筆記用具、上履き</li>
+                <li><span class="font-bold">参加費：</span> 無料</li>
+            </ul>
+        </section>
+
+        <!-- Call to Action Section -->
+        <section class="mt-12 text-center">
+            <p class="text-lg md:text-xl mb-4">ご参加には事前申し込みが必要です。詳細はこちらをご覧ください。</p>
+            <a href="#" class="inline-block bg-indigo-700 text-white font-bold py-3 px-8 rounded-full shadow-lg hover:bg-indigo-800 transition duration-300">
+                申し込みはこちらから
+            </a>
+        </section>
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="bg-gray-800 text-white py-6 mt-12">
+        <div class="container mx-auto px-4 text-center">
+            <p>&copy; 2025 浜田高校</p>
+        </div>
+    </footer>
+
+    <!-- Modal Structure -->
+    <div id="subjectModal" class="modal">
+        <div class="modal-content text-center">
+            <span class="close-button" onclick="closeModal()">&times;</span>
+            <h3 id="modalTitle" class="text-3xl font-bold text-indigo-950 mb-4"></h3>
+            <img id="modalImage" src="" alt="" class="rounded-xl shadow-lg w-full max-w-lg mx-auto mb-4">
+            <p id="modalDescription" class="text-lg text-gray-600"></p>
+        </div>
+    </div>
+
+    <script>
+        // スライドショー用の画像パス
+        const images = [
+            "https://placehold.co/800x400/1e293b/fff?text=High+School+Students",
+            "https://placehold.co/800x400/1e293b/fff?text=School+Life",
+            "https://placehold.co/800x400/1e293b/fff?text=Club+Activities"
+        ];
+        
+        let currentImageIndex = 0;
+        const slideshowImage = document.getElementById('slideshowImage');
+        const dots = document.querySelectorAll('.dot');
+        const slideshowInterval = 3000; // 3秒ごとに切り替え
+
+        // スライドショーの画像を切り替える関数
+        function changeImage() {
+            // 現在のドットの色をグレーに戻す
+            dots[currentImageIndex].classList.remove('bg-indigo-700');
+            dots[currentImageIndex].classList.add('bg-gray-300');
+
+            // 次の画像へ
+            currentImageIndex = (currentImageIndex + 1) % images.length;
+            slideshowImage.src = images[currentImageIndex];
+
+            // 次のドットの色をネイビーに変更
+            dots[currentImageIndex].classList.remove('bg-gray-300');
+            dots[currentImageIndex].classList.add('bg-indigo-700');
+        }
+
+        // ページが読み込まれたらスライドショーを開始
+        window.onload = function() {
+            setInterval(changeImage, slideshowInterval);
+        };
+
+        // Modal functions (既存のまま)
+        function showModal(title, description, imageUrl) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalDescription').innerText = description;
+            document.getElementById('modalImage').src = imageUrl;
+            document.getElementById('subjectModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('subjectModal').style.display = 'none';
+        }
+
+        // Close modal when clicking outside of it
+        window.onclick = function(event) {
+            const modal = document.getElementById('subjectModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
